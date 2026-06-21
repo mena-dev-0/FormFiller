@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FormFiller</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1>FormFiller</h1>
+      <span class="subtitle">Automatically detect and fill application forms with your saved profile. Supports English
+        &amp; Arabic fields. Compatible with Microsoft Forms &amp; Google Forms.</span>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="fill">Fill Form</button>
+      <button class="tab" data-tab="copy">Quick Copy</button>
+      <button class="tab" data-tab="profile">Profile</button>
+      <button class="tab" data-tab="about">About</button>
+    </nav>
+
+    <div class="tab-content active" id="tab-fill">
+      <div class="status-row">
+        <div class="status-card">
+          <div class="status-icon">📋</div>
+          <div class="status-detail">
+            <span class="label">Form Fields</span>
+            <span class="value" id="field-count">--</span>
+          </div>
+        </div>
+        <div class="status-card">
+          <div class="status-icon">👤</div>
+          <div class="status-detail">
+            <span class="label">Profile</span>
+            <span class="value" id="profile-status-badge">—</span>
+          </div>
+        </div>
+      </div>
+      <div id="detected-fields"></div>
+      <button id="fill-btn" class="btn primary">Fill Form</button>
+      <div id="fill-result" class="result"></div>
+    </div>
+
+    <div class="tab-content" id="tab-copy">
+      <p class="hint">Click a field to copy its value from your profile.</p>
+      <div id="copy-list"></div>
+    </div>
+
+    <div class="tab-content" id="tab-profile">
+      <div class="profile-form">
+        <div class="field-row">
+          <label>First Name</label>
+          <input type="text" id="pf-firstName" placeholder="John" />
+        </div>
+        <div class="field-row">
+          <label>Last Name</label>
+          <input type="text" id="pf-lastName" placeholder="Doe" />
+        </div>
+        <div class="field-row">
+          <label>Email</label>
+          <input type="email" id="pf-email" placeholder="john@example.com" />
+        </div>
+        <div class="field-row">
+          <label>Phone</label>
+          <input type="tel" id="pf-phone" placeholder="+1-555-0123" />
+        </div>
+        <div class="field-row">
+          <label>Address</label>
+          <input type="text" id="pf-address" placeholder="123 Main St" />
+        </div>
+        <div class="field-row">
+          <label>City</label>
+          <input type="text" id="pf-city" placeholder="New York" />
+        </div>
+        <div class="field-row">
+          <label>Country</label>
+          <input type="text" id="pf-country" placeholder="USA" />
+        </div>
+        <div class="field-row">
+          <label>University</label>
+          <input type="text" id="pf-university" placeholder="MIT" />
+        </div>
+        <div class="field-row">
+          <label>Faculty / Major</label>
+          <input type="text" id="pf-faculty" placeholder="Computer Science" />
+        </div>
+        <div class="field-row">
+          <label>GPA</label>
+          <input type="text" id="pf-gpa" placeholder="3.8" />
+        </div>
+        <div class="field-row">
+          <label>Graduation Year</label>
+          <input type="text" id="pf-graduationYear" placeholder="2026" />
+        </div>
+        <div class="field-row">
+          <label>LinkedIn</label>
+          <input type="url" id="pf-linkedin" placeholder="https://linkedin.com/in/..." />
+        </div>
+        <div class="field-row">
+          <label>GitHub</label>
+          <input type="url" id="pf-github" placeholder="https://github.com/..." />
+        </div>
+        <div class="field-row">
+          <label>Portfolio</label>
+          <input type="url" id="pf-portfolio" placeholder="https://..." />
+        </div>
+        <div class="field-row">
+          <label>CV / Resume</label>
+          <input type="url" id="pf-cv" placeholder="https://link.to/cv.pdf" />
+        </div>
+        <div class="field-row">
+          <label>Gender</label>
+          <input type="text" id="pf-gender" placeholder="Male / Female" />
+        </div>
+        <div class="field-row">
+          <label>Date of Birth</label>
+          <input type="text" id="pf-dateOfBirth" placeholder="DD/MM/YYYY" />
+        </div>
+        <div class="field-row">
+          <label>Nationality</label>
+          <input type="text" id="pf-nationality" placeholder="e.g. American" />
+        </div>
+        <div class="field-row">
+          <label>ID Number</label>
+          <input type="text" id="pf-idNumber" placeholder="e.g. National ID / Passport" />
+        </div>
+      </div>
+
+      <hr />
+      <div id="custom-fields"></div>
+      <button id="add-custom-btn" class="btn secondary" style="margin: 6px 0 12px;">+ Add Custom Field</button>
+
+      <div class="btn-group">
+        <button id="save-profile-btn" class="btn primary">Save Profile</button>
+        <button id="export-profile-btn" class="btn secondary">Export JSON</button>
+        <button id="import-profile-btn" class="btn secondary">Import JSON</button>
+        <button id="clear-profile-btn" class="btn danger">Clear</button>
+      </div>
+      <input type="file" id="import-file-input" accept=".json,application/json" style="display:none" />
+      <div id="profile-status" class="result"></div>
+    </div>
+
+    <div class="tab-content" id="tab-about">
+      <div class="about-card">
+        <p class="about-heart">Created with love <span class="heart">♥</span> By Mina Adel</p>
+        <div class="about-links">
+          <a href="https://www.linkedin.com/in/mena-adel-dev/" target="_blank" rel="noopener" class="about-link">
+            <span class="link-icon">🔗</span> LinkedIn
+          </a>
+          <a href="mailto:mena.adel.dev@gmail.com" class="about-link">
+            <span class="link-icon">✉</span> mena.adel.dev@gmail.com
+          </a>
+          <a href="https://github.com/mena-dev-0" target="_blank" rel="noopener" class="about-link">
+            <span class="link-icon">🐙</span> GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
