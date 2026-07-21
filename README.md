@@ -39,7 +39,7 @@ A Chromium based browser extension that automatically detects and fills applicat
 
 ## Supported Profile Fields
 
-`firstName`, `lastName`, `fullName`, `email`, `phone`, `address`, `city`, `country`, `university`, `faculty`, `gpa`, `graduationYear`, `linkedin`, `github`, `portfolio`, `cv`, `gender`, `dateOfBirth`, `nationality`, `idNumber` — plus unlimited custom fields.
+`firstName`, `lastName`, `fullName`, `email`, `phone`, `address`, `city`, `country`, `university`, `faculty`, `gpa`, `graduationYear`, `linkedin`, `github`, `portfolio`, `cv`, `gender`, `dateOfBirth`, `nationality`, `idNumber`, `arabicName`, `major` — plus unlimited custom fields.
 
 ## Adding Custom Fields
 

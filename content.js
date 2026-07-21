@@ -166,6 +166,23 @@
         /رقم\s*الهوية/, /الهوية/, /رقم\s*البطاقة/, /البطاقة/,
         /الرقم\s*الوطني/, /الرقم\s*القومي/, /جواز\s*السفر/, /\bid/i
       ]
+    },
+    arabicName: {
+      en: [
+        /\barabic\s*name\b/, /\bname\s*in\s*arabic\b/
+      ],
+      ar: [
+        /الاسم\s*بالعربي/, /الاسم\s*العربي/, /الاسم\s*باللغة\s*العربية/,
+        /\barabic/i
+      ]
+    },
+    major: {
+      en: [
+        /\bmajor\b/, /\bmajor\s*field\b/, /\bstudy\s*major\b/
+      ],
+      ar: [
+        /التخصص\s*الدراسي/, /\bmajor/i
+      ]
     }
   };
 
@@ -535,7 +552,9 @@
       gender: profile.gender,
       dateOfBirth: profile.dateOfBirth,
       nationality: profile.nationality,
-      idNumber: profile.idNumber
+      idNumber: profile.idNumber,
+      arabicName: profile.arabicName,
+      major: profile.major
     };
     if (map[fieldType] !== undefined && map[fieldType]) return map[fieldType];
     if (profile[fieldType]) return profile[fieldType];

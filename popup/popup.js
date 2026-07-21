@@ -1,7 +1,8 @@
 const PROFILE_KEYS = [
   'firstName', 'lastName', 'email', 'phone', 'address', 'city', 'country',
   'university', 'faculty', 'gpa', 'graduationYear', 'linkedin', 'github',
-  'portfolio', 'cv', 'gender', 'dateOfBirth', 'nationality', 'idNumber'
+  'portfolio', 'cv', 'gender', 'dateOfBirth', 'nationality', 'idNumber',
+  'arabicName', 'major'
 ];
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -228,59 +229,52 @@ async function buildCopyList() {
   const list = document.getElementById('copy-list');
   list.innerHTML = '';
 
-  try {
-    const profile = await loadProfile();
-    const tab = await getActiveTab();
-    const result = await messageTab(tab.id, { action: 'getFieldsForCopy' });
+  const profile = await loadProfile();
+  const entries = Object.entries(profile).filter(([, v]) => v && v.trim());
 
-    if (!result.fields || result.fields.length === 0) {
-      list.innerHTML = '<p class="hint">No form fields detected on this page.</p>';
-      return;
-    }
-
-    result.fields.forEach((field) => {
-      const matchedKey = profile[field.type] ? field.type : Object.keys(profile).find(k =>
-        k.length >= 3 && (field.type.includes(k) || k.includes(field.type))
-      );
-      const value = matchedKey ? profile[matchedKey] : null;
-      if (!value) return;
-
-      const item = document.createElement('div');
-      item.className = 'copy-item';
-
-      const label = document.createElement('span');
-      label.className = 'copy-label';
-      label.textContent = field.label || field.type;
-      item.appendChild(label);
-
-      const valSpan = document.createElement('span');
-      valSpan.className = 'copy-value';
-
-      const MAX_LEN = 30;
-      const displayVal = value.length > MAX_LEN ? value.slice(0, MAX_LEN) + '...' : value;
-      valSpan.textContent = displayVal;
-      item.appendChild(valSpan);
-
-      item.addEventListener('click', () => {
-        navigator.clipboard.writeText(value).then(() => {
-          const original = item.innerHTML;
-          item.innerHTML = '<span class="copy-label" style="color: #4caf50;">Copied!</span>';
-          setTimeout(() => { item.innerHTML = original; }, 1500);
-        }).catch(() => {
-          const textarea = document.createElement('textarea');
-          textarea.value = value;
-          document.body.appendChild(textarea);
-          textarea.select();
-          document.execCommand('copy');
-          document.body.removeChild(textarea);
-        });
-      });
-
-      list.appendChild(item);
-    });
-  } catch {
-    list.innerHTML = '<p class="hint">Could not communicate with the page. Try refreshing.</p>';
+  if (entries.length === 0) {
+    list.innerHTML = '<p class="hint">No profile data saved. Go to the Profile tab to add your info.</p>';
+    return;
   }
+
+  entries.forEach(([key, value]) => {
+    const item = document.createElement('div');
+    item.className = 'copy-item';
+
+    const label = document.createElement('span');
+    label.className = 'copy-label';
+    label.textContent = key
+      .replace(/([A-Z])/g, ' $1')
+      .replace(/^./, s => s.toUpperCase())
+      .replace(/\bId\b/, 'ID')
+      .replace(/\bUrl\b/, 'URL');
+    item.appendChild(label);
+
+    const valSpan = document.createElement('span');
+    valSpan.className = 'copy-value';
+
+    const MAX_LEN = 30;
+    const displayVal = value.length > MAX_LEN ? value.slice(0, MAX_LEN) + '...' : value;
+    valSpan.textContent = displayVal;
+    item.appendChild(valSpan);
+
+    item.addEventListener('click', () => {
+      navigator.clipboard.writeText(value).then(() => {
+        const original = item.innerHTML;
+        item.innerHTML = '<span class="copy-label" style="color: #4caf50;">Copied!</span>';
+        setTimeout(() => { item.innerHTML = original; }, 1500);
+      }).catch(() => {
+        const textarea = document.createElement('textarea');
+        textarea.value = value;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+      });
+    });
+
+    list.appendChild(item);
+  });
 }
 
 function initCopyTab() {
